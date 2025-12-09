@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  ping-alert:
+    build: ./app           # 本地直接构建，不走镜像仓库
+    container_name: ping-alert-local
+    restart: no
+    environment:
+      TARGET_HOST: "192.168.6.131"
+      TARGET_PORT: "8912"
+      INTERVAL_SEC: "5"
+      FAIL_THRESHOLD: "1"
+
+      # ===== QQ 邮箱 SMTP 配置 =====
+      SMTP_HOST: "smtp.qq.com"
+      SMTP_PORT: "465"
+      SMTP_USER: ""    # 你的 QQ 邮箱
+      SMTP_PASS: ""  # 开通 SMTP 服务时得到的授权码
+      MAIL_FROM: ""    # 一般和 SMTP_USER 一样即可
+      MAIL_TO: ""  # 接受告警的邮箱
+
+    network_mode: "host"

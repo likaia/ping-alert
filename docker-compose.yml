@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  ping-alert:
+    image: magiccoders/ping-alert:latest
+    container_name: ping-alert
+    restart: always
+    environment:
+      # ===== 监控目标配置 =====
+      TARGET_HOST: "192.168.9.131" #监控目标机器ip
+      TARGET_PORT: "80" # 目标机器端口号
+      INTERVAL_SEC: "30"              # 每 30 秒检查一次
+      FAIL_THRESHOLD: "3"             # 连续 3 次失败发一封告警邮件
+
+      # ===== QQ 邮箱 SMTP 配置 =====
+      SMTP_HOST: "smtp.qq.com"
+      SMTP_PORT: "465"
+      SMTP_USER: ""    # 你的 QQ 邮箱
+      SMTP_PASS: ""  # 开通 SMTP 服务时得到的授权码
+      MAIL_FROM: ""    # 和 SMTP_USER 保持一致
+      MAIL_TO: ""  # 接受告警的邮箱
+
+    # 直接复用宿主机网络，方便访问内网 IP
+    network_mode: "host"
